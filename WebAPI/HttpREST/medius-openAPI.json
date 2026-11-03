@@ -15431,28 +15431,6 @@
               "$ref": "#/components/schemas/ExternalSystemMetadataEntry"
             }
           },
-          "location": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/IntegrationPurchaseOrderLineLocationDto"
-              }
-            ],
-            "description": "Location for the purchase order line. The location must already exist and be active in the company of the purchase order, otherwise the line is rejected. Optional.",
-            "xml": {
-              "name": "Location"
-            }
-          }
-        },
-        "xml": {
-          "name": "PurchaseOrderLine"
-        }
-      },
-      "IntegrationPurchaseOrderLineLocationDto": {
-        "required": [
-          "locationId"
-        ],
-        "type": "object",
-        "properties": {
           "locationId": {
             "maxLength": 100,
             "type": "string",
@@ -15463,7 +15441,7 @@
           }
         },
         "xml": {
-          "name": "Location"
+          "name": "PurchaseOrderLine"
         }
       },
       "IntegrationPreCodingLineDto": {
