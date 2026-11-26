@@ -11252,8 +11252,11 @@
           "type": {
             "maxLength": 450,
             "type": "string",
-            "description": "Address type key from Medius address type configuration. If omitted or not found, default `ExternalDeliveryAddress` is used.",
+            "description": "Address type. Procurement uses `HomeAddress`, `DeliveryAddress`, or `BillingAddress`; the tax engine uses `HomeAddress` or `ExternalDeliveryAddress`. If omitted or not found, defaults to `ExternalDeliveryAddress`.",
             "enum": [
+              "HomeAddress",
+              "BillingAddress",
+              "DeliveryAddress",
               "ExternalDeliveryAddress"
             ]
           },
