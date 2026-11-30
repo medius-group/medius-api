@@ -19384,7 +19384,7 @@
           "defaultPaymentMethod": {
             "type": "string",
             "maxLength": 450,
-            "description": "**Passed to SO** - Default payment method for the supplier. Used in Medius Supplier Onboarding to set the default payment method when working with company relationships.",
+            "description": "**Passed to SO** - Default payment method for the supplier. Used in Medius Supplier Onboarding to set the default payment method when working with company relationships. Payment details can override it with their own `paymentMethod`.",
             "xml": {
               "name": "DefaultPaymentMethod"
             }
@@ -19682,6 +19682,14 @@
             "format": "date-time",
             "xml": {
               "name": "CustomField_DateTime5"
+            }
+          },
+          "paymentMethod": {
+            "type": "string",
+            "maxLength": 450,
+            "description": "**Passed to SO** - Optional ERP payment method code for this payment detail, with the same format as `defaultPaymentMethod`. Used only when Payments and payment method mapping are enabled in Supplier Onboarding; otherwise it is ignored. When set, it takes precedence over `defaultPaymentMethod` for this payment detail only. When missing, null or blank, `defaultPaymentMethod` applies. If the payment detail is sent again without it, the previously sent value is removed. The import does not overwrite a payment method set manually in Supplier Onboarding, or a protected payment method (vCard, eACH, eACH Premium, Direct Debit, Do Not Pay) that was not set from the ERP. The code must exist in the customer's payment method mapping, otherwise the supplier is held in the Supplier Onboarding import queue until the mapping is added and the import is retried.",
+            "xml": {
+              "name": "PaymentMethod"
             }
           },
           "remitToId": {
@@ -27708,7 +27716,8 @@
           },
           "paymentMethod": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "ERP payment method code for this payment detail: its own code if it has one, otherwise the supplier's default payment method code for the company. Null if neither is set, or while the payment detail's code is cleared in Supplier Onboarding. Null means there is no payment-detail override and the supplier's default payment method applies."
           },
           "accountDescription": {
             "type": "string",
