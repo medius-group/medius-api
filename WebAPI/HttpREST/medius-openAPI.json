@@ -27553,6 +27553,11 @@
             "type": "string",
             "nullable": true
           },
+          "defaultPaymentMethod": {
+            "type": "string",
+            "nullable": true,
+            "description": "ERP payment method code of the company relationship, from the supplier import's `defaultPaymentMethod` or set in Supplier Onboarding. Null if none is set."
+          },
           "paymentDetails": {
             "type": "array",
             "items": {
@@ -27717,7 +27722,7 @@
           "paymentMethod": {
             "type": "string",
             "nullable": true,
-            "description": "ERP payment method code for this payment detail: its own code if it has one, otherwise the supplier's default payment method code for the company. Null if neither is set, or while the payment detail's code is cleared in Supplier Onboarding. Null means there is no payment-detail override and the supplier's default payment method applies."
+            "description": "ERP payment method code for this payment detail: its own code if it has one. If its payment method was set manually in Supplier Onboarding, a code mapped to that method (the company relationship's `defaultPaymentMethod` if it maps to it, otherwise the first mapped code alphabetically). Otherwise the company relationship's `defaultPaymentMethod`. Null if none is set, or while the code is cleared in Supplier Onboarding; null means there is no payment-detail override."
           },
           "accountDescription": {
             "type": "string",
