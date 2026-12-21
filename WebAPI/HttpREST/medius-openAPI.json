@@ -12650,6 +12650,7 @@
           },
           "lines": {
             "type": "array",
+            "description": "Payment term lines calculated from the shared start date. Provide up to three lines: exactly one with a 0% cash discount for the net due date, and optionally up to two with different cash-discount percentages.",
             "xml": {
               "name": "Lines",
               "wrapped": true
@@ -12735,6 +12736,7 @@
           "numberOfMonths"
         ],
         "type": "object",
+        "description": "Calculates a payment or cash-discount due date from the shared start date. The calculation applies EndOfMonth, then NumberOfMonths, NumberOfDays, and FixedPaymentDay. The resulting due date cannot be earlier than the invoice date.",
         "properties": {
           "cashDiscountPercentage": {
             "type": "number",
@@ -12746,14 +12748,14 @@
           },
           "endOfMonth": {
             "type": "boolean",
-            "description": "If set to true, causes date to be set to the last day of the month the invoice was issued in. Values from the other fields are applied to the date after that.",
+            "description": "If true, move the calculated start date to the last day of its month before applying the line's months and days.",
             "xml": {
               "name": "EndOfMonth"
             }
           },
           "fixedPaymentDay": {
             "type": "integer",
-            "description": "Day in month when the payment should be made. Value: >=1 and <=31 or null",
+            "description": "Optional day of the month applied after the line's months and days. If that day has passed, use it in the next month; if that month has fewer days, use its last day. Value: >=1 and <=31 or null.",
             "format": "int32",
             "xml": {
               "name": "FixedPaymentDay"
@@ -12782,23 +12784,24 @@
       },
       "IntegrationPaymentTermStartDateDto": {
         "type": "object",
+        "description": "The starting point used to calculate dates for all payment-term lines. If not specified, the supplier or company configuration is used.",
         "properties": {
           "type": {
             "maxLength": 450,
             "type": "string",
-            "description": "Start date type for calculating due date. Can be null.",
+            "description": "Selects the base date for calculating the due date: InvoiceDate, ImportDate, or ReceivedDate. If ReceivedDate is not available, ImportDate is used. If null or empty, the payment term does not specify a start date; the supplier or company configuration is used instead.",
             "xml": {
               "name": "Type"
             },
             "enum": [
               "InvoiceDate",
               "ImportDate",
-              "FixedDay"
+              "ReceivedDate"
             ]
           },
           "fixedDay": {
             "type": "integer",
-            "description": "The first day with the specified number after the invoice or imported date will be used as start date. Must be set when Type is set to FixedDay. Value: >=1 and <=31 or null",
+            "description": "Optional day of the month used to adjust the base date selected by Type. If the base date is on or before this day, the date is set to this day in the same month; otherwise it is set to this day in the next month. If that month has fewer days, its last day is used. For example, with FixedDay 15, a base date of January 10 becomes January 15, while January 20 becomes February 15. NumberOfMonths is applied after this adjustment. Value: >=1 and <=31 or null.",
             "format": "int32",
             "xml": {
               "name": "FixedDay"
@@ -12806,7 +12809,7 @@
           },
           "numberOfMonths": {
             "type": "integer",
-            "description": "Adds the specified number of months to calculate the start date. Value: >=0 and <= 255 or null",
+            "description": "Optional number of months added to the base date after the FixedDay adjustment, if any, to calculate the start date. Value: >=0 and <= 255 or null.",
             "format": "int32",
             "xml": {
               "name": "NumberOfMonths"
@@ -27553,6 +27556,11 @@
             "type": "string",
             "nullable": true
           },
+          "defaultPaymentMethod": {
+            "type": "string",
+            "nullable": true,
+            "description": "ERP payment method code of the company relationship, from the supplier import's `defaultPaymentMethod` or set in Supplier Onboarding. Null if none is set."
+          },
           "paymentDetails": {
             "type": "array",
             "items": {
@@ -27717,7 +27725,7 @@
           "paymentMethod": {
             "type": "string",
             "nullable": true,
-            "description": "ERP payment method code for this payment detail: its own code if it has one, otherwise the supplier's default payment method code for the company. Null if neither is set, or while the payment detail's code is cleared in Supplier Onboarding. Null means there is no payment-detail override and the supplier's default payment method applies."
+            "description": "ERP payment method code for this payment detail: its own code if it has one. If its payment method was set manually in Supplier Onboarding, a code mapped to that method (the company relationship's `defaultPaymentMethod` if it maps to it, otherwise the first mapped code alphabetically). Otherwise the company relationship's `defaultPaymentMethod`. Null if none is set, or while the code is cleared in Supplier Onboarding; null means there is no payment-detail override."
           },
           "accountDescription": {
             "type": "string",
